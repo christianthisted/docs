@@ -65,20 +65,20 @@ The API key's company must have access to the lead's channel. Access is granted 
 <ParamField body="properties" type="array">
   Custom property values to upsert on the lead. Each entry requires a `property_definitions_id` and a `value`. Use [`get_channels`](/api-reference/get-channels) to retrieve the property definitions available on the lead's channel.
 
-```json
-[
-  {
-    "property_definitions_id": "019dc3f6-1790-7298-932b-90a7ee4ba10c",
-    "value": "High interest"
-  }
-]
-```
+  ```json
+  [
+    {
+      "property_definitions_id": "019dc3f6-1790-7298-932b-90a7ee4ba10c",
+      "value": "High interest"
+    }
+  ]
+  ```
+</ParamField>
 
-Each entry has the following fields:
+Each `properties` entry has the following fields:
 
 - `property_definitions_id` (uuid, required): Must reference an active property definition on the same channel as the lead.
 - `value` (string, number, boolean, or object, required): Stored as text. Numbers and booleans are stringified. Objects and arrays are JSON-serialized. `null` and `undefined` are not allowed.
-  </ParamField>
 
 <Note>
   At least one standard field or a non-empty `properties` array is required.

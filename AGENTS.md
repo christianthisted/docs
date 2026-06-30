@@ -127,14 +127,15 @@ Bad:
 - Error responses and status codes (400, 401, 403, 404, 500).
 - Reward trigger behavior as a side effect of lead creation, status changes, and purchases (explain that rewards fire automatically — do not document reward configuration).
 - Webhook side effects: mention that channel webhooks may fire on lead creation and status updates.
+- The HubSpot workflow integration, under the `Integrations` section: connecting HubSpot, the available HubSpot triggers and actions, field mapping in workflows, and connection troubleshooting (describe behavior from the user's perspective — do not document internal implementation).
 
 ### Out of scope — do not document
 
 - The Keen dashboard UI or how to configure settings in the app (link to the help center if needed).
 - Internal Supabase schema, RLS policies, or database structure.
 - Other Edge Functions (`lead-operations`, `channel-operations`, `company-operations`, `reward-operations`, `integration-operations`, etc.) — these are internal.
-- Workflow automation (triggers, XYFlow, webhook-inbound).
-- Integrations (Zapier, HubSpot, Pipedrive, Make.com).
+- Workflow automation internals (triggers, XYFlow, webhook-inbound).
+- Integrations other than the documented HubSpot workflow integration (Zapier, Pipedrive, Make.com).
 - Keen AI features.
 - User authentication (login, signup, OAuth, magic links) — the API uses API keys only.
 - Admin operations, team management, or company settings.

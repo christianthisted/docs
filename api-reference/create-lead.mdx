@@ -76,7 +76,7 @@ import ApiAuth from "/snippets/api-auth.mdx";
 
 Returns the created lead with its property values.
 
-The lead is automatically assigned the first lead status defined on the channel (typically `"New lead"`). The response includes its `lead_status_id` but not the status name; match the ID against `lead_status` from [`get_channels`](/api-reference/get-channels), or call [`get_lead_by_id`](/api-reference/get-lead-by-id).
+Every new lead starts in the channel's `"New lead"` status. If the channel has no status with that name, Keen creates it. The response includes its `lead_status_id` but not the status name; match the ID against `lead_status` from [`get_channels`](/api-reference/get-channels), or call [`get_lead_by_id`](/api-reference/get-lead-by-id).
 
 ## Side effects
 
@@ -134,6 +134,10 @@ curl -X POST https://data.keenpartner.com/functions/v1/keen-api \
     "lead_status_id": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee",
     "legacy_id": null,
     "created_via": "api",
+    "partner_id": null,
+    "created_by_users_id": null,
+    "created_via_workflows_id": null,
+    "deleted_at": null,
     "property_values": [
       {
         "id": "77665544-3322-1100-aabb-ccddeeff0011",

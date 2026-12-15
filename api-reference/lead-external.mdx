@@ -67,7 +67,7 @@ This action does **not** require an API key. Instead, the target channel must ha
 
 ## Response
 
-Returns the created lead object, without property values. The lead is automatically assigned the first lead status defined on the channel; the response includes its `lead_status_id` but not the status name.
+Returns the created lead object, without property values. Every new lead starts in the channel's `"New lead"` status, which Keen creates if the channel has none. The response includes its `lead_status_id` but not the status name.
 
 ## Side effects
 
@@ -117,7 +117,11 @@ curl -X POST https://data.keenpartner.com/functions/v1/keen-api \
     "channels_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
     "lead_status_id": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee",
     "legacy_id": null,
-    "created_via": "api"
+    "created_via": "api",
+    "partner_id": null,
+    "created_by_users_id": null,
+    "created_via_workflows_id": null,
+    "deleted_at": null
   }
 }
 ```

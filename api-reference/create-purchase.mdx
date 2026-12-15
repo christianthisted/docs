@@ -36,7 +36,7 @@ import ApiAuth from "/snippets/api-auth.mdx";
 </ParamField>
 
 <ParamField body="trigger_ids" type="array of uuid">
-  If provided, only these specific reward triggers are evaluated and fired. Only triggers that belong to the lead's channel and have an `"Active"` status fire; other IDs are ignored without an error. If omitted, all active purchase triggers on the lead's channel fire.
+  If provided, only these specific reward triggers are evaluated and fired. Only triggers that belong to the lead's channel and have an `"Active"` status fire; other IDs are ignored without an error. If omitted, empty, or not an array, all active purchase triggers on the lead's channel fire.
 </ParamField>
 
 ## Response

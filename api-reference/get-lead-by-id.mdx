@@ -27,6 +27,10 @@ The API key's company must have access to the lead's channel. Access is granted 
 
 Returns the full lead object, including nested `property_values` with their `property_definitions`.
 
+<Note>
+  This action also returns deleted leads, so you can tell when a lead you stored has been deleted. A deleted lead has `deleted_at` set and is in the channel's system `"Deleted"` status. Its contact fields and `legacy_id` are `null` and its `property_values` array is empty. You cannot update a deleted lead; write actions return `409`.
+</Note>
+
 <ResponseField name="lead" type="object">
   <Expandable title="Lead object">
     <ResponseField name="id" type="uuid">
@@ -61,6 +65,9 @@ Returns the full lead object, including nested `property_values` with their `pro
     </ResponseField>
     <ResponseField name="notes" type="string | null">
       Free-text notes.
+    </ResponseField>
+    <ResponseField name="deleted_at" type="timestamp | null">
+      When the lead was deleted. `null` for active leads.
     </ResponseField>
     <ResponseField name="channels_id" type="uuid">
       Channel this lead belongs to.

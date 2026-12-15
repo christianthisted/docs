@@ -18,7 +18,7 @@ This action does **not** require an API key. Instead, the target channel must ha
 </ParamField>
 
 <ParamField body="channel_id" type="uuid" required>
-  The channel to create the lead in. Accepts either the channel's primary ID or its public `uuid`. The channel must have its public API enabled.
+  The channel to create the lead in (the `id` from `get_channels`). The channel must have its public API enabled.
 </ParamField>
 
 <ParamField body="email" type="string">
@@ -45,8 +45,8 @@ This action does **not** require an API key. Instead, the target channel must ha
   How the lead was sourced.
 </ParamField>
 
-<ParamField body="employee" type="string">
-  Employee associated with the lead.
+<ParamField body="referring_employee" type="string">
+  Employee at the referring company who submitted the lead.
 </ParamField>
 
 <ParamField body="notes" type="string">
@@ -57,21 +57,26 @@ This action does **not** require an API key. Instead, the target channel must ha
   An external identifier from your own system.
 </ParamField>
 
+<ParamField body="expected_close_date" type="date">
+  Expected close date in `YYYY-MM-DD` format.
+</ParamField>
+
 <ParamField body="properties" type="array">
-  Custom property values to set on the lead. Each item requires a `property_definitions_id` and a `value`.
+  Custom property values to set on the lead. Each item requires a `property_definitions_id` and a `value`. If any entry is invalid, the lead is still created but none of the property values are saved.
 </ParamField>
 
 ## Response
 
-Returns the created lead object. The lead is automatically assigned the first lead status defined on the channel.
+Returns the created lead object, without property values. The lead is automatically assigned the first lead status defined on the channel; the response includes its `lead_status_id` but not the status name.
 
 ## Side effects
 
-- **Reward triggers**: If the channel has active reward triggers for `new_lead`, reward events are created automatically.
+Same as [`create_lead`](/api-reference/create-lead):
 
-<Note>
-  Unlike the authenticated `create_lead` action, `lead_external` does not trigger webhooks or in-app notifications.
-</Note>
+- **Reward triggers**: If the channel has active reward triggers for `new_lead`, reward events are created automatically.
+- **Webhooks**: If the channel has a `webhook_new_lead` URL configured, a POST request is sent with the lead data.
+- **Workflows**: Active workflows on the channel with a new lead trigger run.
+- **Notifications**: Members of the channel's companies receive an in-app notification.
 
 ## Example
 
@@ -104,12 +109,15 @@ curl -X POST https://data.keenpartner.com/functions/v1/keen-api \
     "phone": null,
     "company_name": "Johnson & Co",
     "source": "Partner website form",
-    "employee": null,
-    "status": "New lead",
-    "lead_status_id": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee",
+    "referring_employee": null,
+    "receiving_employee": null,
     "notes": null,
     "business_id": null,
-    "channels_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+    "expected_close_date": null,
+    "channels_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+    "lead_status_id": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee",
+    "legacy_id": null,
+    "created_via": "api"
   }
 }
 ```
@@ -120,4 +128,4 @@ curl -X POST https://data.keenpartner.com/functions/v1/keen-api \
 |--------|-------|-------|
 | `400` | `"channel_id required"` | The `channel_id` field is missing. |
 | `403` | `"Public API not enabled for this channel"` | The channel exists but `no_auth_api` is `false`. |
-| `404` | `"Channel not found"` | No channel matches the provided ID or UUID. |
+| `404` | `"Channel not found"` | No channel matches the provided ID. |

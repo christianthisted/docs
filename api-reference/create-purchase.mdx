@@ -3,7 +3,7 @@ title: "Create a purchase"
 description: "Record a purchase against a lead, with optional reward control."
 ---
 
-import ApiAuth from "/_snippets/api-auth.mdx";
+import ApiAuth from "/snippets/api-auth.mdx";
 
 ## Authentication
 
@@ -32,11 +32,11 @@ import ApiAuth from "/_snippets/api-auth.mdx";
 </ParamField>
 
 <ParamField body="date" type="timestamp">
-  The date of the purchase. Defaults to the current time if omitted.
+  The date of the purchase. If omitted, the purchase is stored without a date and rewards are dated at the current time.
 </ParamField>
 
 <ParamField body="trigger_ids" type="array of uuid">
-  If provided, only these specific reward triggers are evaluated and fired. Each trigger must belong to the lead's channel and have an `"Active"` status. If omitted, all active purchase triggers on the lead's channel fire.
+  If provided, only these specific reward triggers are evaluated and fired. Only triggers that belong to the lead's channel and have an `"Active"` status fire; other IDs are ignored without an error. If omitted, all active purchase triggers on the lead's channel fire.
 </ParamField>
 
 ## Response
@@ -58,7 +58,7 @@ Returns the created purchase record.
 ## Side effects
 
 - **Purchase event**: An event record is created with category `purchase`, linked to the new purchase.
-- **Reward triggers**: If `trigger_ids` is provided, only those triggers are evaluated. Otherwise, all active `purchase` triggers on the channel fire. Fixed rewards use the trigger's configured amount; percentage rewards are calculated from the `purchase_amount`. Only rewards with an amount greater than zero are inserted.
+- **Reward triggers**: If `trigger_ids` is provided, only those triggers are evaluated. Otherwise, all active `purchase` triggers on the channel fire. Fixed rewards use the trigger's configured amount; percentage rewards are calculated from the `purchase_amount`.
 
 ## Example
 
@@ -104,3 +104,4 @@ curl -X POST https://data.keenpartner.com/functions/v1/keen-api \
 | `400` | `"lead_id required"` | The `lead_id` field is missing. |
 | `401` | `"Invalid API key"` | Missing or invalid `X-Api-Key` header. |
 | `403` | `"Lead not accessible"` | Your company does not have access to this lead's channel. |
+| `409` | `"Deleted leads cannot be modified"` | The lead has been deleted. |

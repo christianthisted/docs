@@ -3,7 +3,7 @@ title: "Get a lead by legacy ID"
 description: "Look up a lead by its legacy integer ID from the original Xano system."
 ---
 
-import ApiAuth from "/_snippets/api-auth.mdx";
+import ApiAuth from "/snippets/api-auth.mdx";
 
 Some external CRMs still reference leads by the original numeric ID from the legacy Xano system rather than the current Supabase UUID. Use this action to look up a lead by that integer and retrieve the full lead object. The returned `lead.id` is the UUID you should use for all subsequent actions such as [`update_status`](/api-reference/update-status), [`update_status_id`](/api-reference/update-status-id), and [`create_purchase`](/api-reference/create-purchase).
 
@@ -23,7 +23,7 @@ Some external CRMs still reference leads by the original numeric ID from the leg
 
 ## Response
 
-Returns the full lead object, including nested `property_values` with their `property_definitions` — the same shape as leads returned by [`get_leads`](/api-reference/get-leads).
+Returns the full lead object, including nested `property_values` with their `property_definitions` — the same shape as [`create_lead`](/api-reference/create-lead) returns. Unlike [`get_leads`](/api-reference/get-leads), custom properties are nested, not flattened. The response includes `lead_status_id` but not the status name. Deleted leads are not returned.
 
 <ResponseField name="lead" type="object">
   <Expandable title="Lead object">
@@ -36,8 +36,9 @@ Returns the full lead object, including nested `property_values` with their `pro
     <ResponseField name="phone" type="string">Phone number.</ResponseField>
     <ResponseField name="company_name" type="string">Company name of the lead.</ResponseField>
     <ResponseField name="source" type="string">Lead source.</ResponseField>
-    <ResponseField name="employee" type="string">Employee associated with the lead.</ResponseField>
-    <ResponseField name="status" type="string">Current status name.</ResponseField>
+    <ResponseField name="referring_employee" type="string">Employee at the referring company who submitted the lead.</ResponseField>
+    <ResponseField name="receiving_employee" type="string">Employee at the receiving company.</ResponseField>
+    <ResponseField name="expected_close_date" type="date">Expected close date.</ResponseField>
     <ResponseField name="lead_status_id" type="uuid">Current status ID.</ResponseField>
     <ResponseField name="notes" type="string">Free-text notes.</ResponseField>
     <ResponseField name="business_id" type="string">External business identifier.</ResponseField>
@@ -89,8 +90,9 @@ curl -X POST https://data.keenpartner.com/functions/v1/keen-api \
     "phone": "+1-555-0199",
     "company_name": "Smith Consulting",
     "source": "Website",
-    "employee": null,
-    "status": "Qualified",
+    "referring_employee": null,
+    "receiving_employee": null,
+    "expected_close_date": null,
     "lead_status_id": "bbbbbbbb-cccc-dddd-eeee-ffffffffffff",
     "notes": "Interested in enterprise plan",
     "business_id": null,
@@ -115,7 +117,7 @@ curl -X POST https://data.keenpartner.com/functions/v1/keen-api \
 
 | Status | Error | Cause |
 |--------|-------|-------|
-| `400` | `"legacy_id required"` | The `legacy_id` field is missing or not a valid number. |
+| `400` | `"legacy_id (number) required"` | The `legacy_id` field is missing or not a valid number. |
 | `401` | `"Invalid API key"` | Missing or invalid `X-Api-Key` header. |
 | `403` | `"Lead not accessible"` | The lead belongs to a channel your company does not have access to. |
 | `404` | `"Lead not found"` | No lead exists with the given `legacy_id`. |

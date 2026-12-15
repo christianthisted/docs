@@ -3,7 +3,7 @@ title: "Get channels"
 description: "List all channels accessible to your company."
 ---
 
-import ApiAuth from "/_snippets/api-auth.mdx";
+import ApiAuth from "/snippets/api-auth.mdx";
 
 ## Authentication
 
@@ -15,7 +15,7 @@ import ApiAuth from "/_snippets/api-auth.mdx";
   Must be `"get_channels"`.
 </ParamField>
 
-No other fields are required. The API uses your API key to determine your company and returns all channels where your company is the creator, partner, referring company, or receiving company.
+No other fields are required. The API uses your API key to determine your company and returns all channels where your company is the creator, partner, referring company, or receiving company. Archived lead statuses and property definitions are left out. Each channel also includes other channel settings not listed below.
 
 ## Response
 

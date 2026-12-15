@@ -3,7 +3,7 @@ title: "Create a lead"
 description: "Create a new lead in a channel."
 ---
 
-import ApiAuth from "/_snippets/api-auth.mdx";
+import ApiAuth from "/snippets/api-auth.mdx";
 
 ## Authentication
 
@@ -43,8 +43,8 @@ import ApiAuth from "/_snippets/api-auth.mdx";
   How the lead was sourced (e.g. `"Website"`, `"Referral"`).
 </ParamField>
 
-<ParamField body="employee" type="string">
-  Employee associated with the lead.
+<ParamField body="referring_employee" type="string">
+  Employee at the referring company who submitted the lead.
 </ParamField>
 
 <ParamField body="notes" type="string">
@@ -55,8 +55,12 @@ import ApiAuth from "/_snippets/api-auth.mdx";
   An external identifier from your own system (e.g. a CRM record ID).
 </ParamField>
 
+<ParamField body="expected_close_date" type="date">
+  Expected close date in `YYYY-MM-DD` format.
+</ParamField>
+
 <ParamField body="properties" type="array">
-  Custom property values to set on the lead. Each item requires a `property_definitions_id` (from `get_channels`) and a `value`.
+  Custom property values to set on the lead. Each item requires a `property_definitions_id` (from `get_channels`) and a `value`. If any entry is invalid, the lead is still created but none of the property values are saved, so check `property_values` in the response.
 
   ```json
   [
@@ -70,15 +74,16 @@ import ApiAuth from "/_snippets/api-auth.mdx";
 
 ## Response
 
-Returns the created lead with its full details, including any property values.
+Returns the created lead with its property values.
 
-The lead is automatically assigned the first lead status defined on the channel (typically `"New lead"`).
+The lead is automatically assigned the first lead status defined on the channel (typically `"New lead"`). The response includes its `lead_status_id` but not the status name; match the ID against `lead_status` from [`get_channels`](/api-reference/get-channels), or call [`get_lead_by_id`](/api-reference/get-lead-by-id).
 
 ## Side effects
 
 - **Reward triggers**: If the channel has active reward triggers for `new_lead`, reward events are created automatically.
 - **Webhooks**: If the channel has a `webhook_new_lead` URL configured, a POST request is sent with the lead data.
-- **Notifications**: The channel owner's team receives an in-app notification.
+- **Workflows**: Active workflows on the channel with a new lead trigger run.
+- **Notifications**: Members of the channel's companies receive an in-app notification.
 
 ## Example
 
@@ -120,12 +125,15 @@ curl -X POST https://data.keenpartner.com/functions/v1/keen-api \
     "phone": "+1-555-0199",
     "company_name": "Smith Consulting",
     "source": "Website",
-    "employee": null,
-    "status": "New lead",
-    "lead_status_id": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee",
+    "referring_employee": null,
+    "receiving_employee": null,
     "notes": "Interested in enterprise plan",
     "business_id": null,
+    "expected_close_date": null,
     "channels_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+    "lead_status_id": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee",
+    "legacy_id": null,
+    "created_via": "api",
     "property_values": [
       {
         "id": "77665544-3322-1100-aabb-ccddeeff0011",

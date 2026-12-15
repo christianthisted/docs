@@ -68,8 +68,10 @@ The Keen API is a single HTTP endpoint that accepts JSON POST requests. Every re
 | Action | Purpose |
 |--------|---------|
 | `get_leads` | List leads for a channel |
+| `get_lead_by_id` | Retrieve a single lead by its UUID |
 | `get_lead_by_legacy_id` | Look up a single lead by its legacy integer ID |
 | `create_lead` | Create a new lead in a channel |
+| `update_lead` | Update standard fields and custom property values on a lead |
 | `update_status` | Update a lead's status by name |
 | `update_status_id` | Update a lead's status by ID |
 | `get_channels` | List channels accessible to your company |
@@ -176,7 +178,7 @@ curl ...
 
 - Use kebab-case for file names: `create-lead.mdx`, `get-channels.mdx`.
 - Group API action pages under an `api-reference/` directory.
-- Use `_snippets/` for reusable content blocks (auth header, base URL, error format).
+- Use `snippets/` for reusable content blocks (auth header, base URL, error format).
 - Keep the `docs.json` navigation structure flat within the API reference group.
 
 ## Mintlify Components

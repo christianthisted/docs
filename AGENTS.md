@@ -122,7 +122,7 @@ Bad:
 
 - All actions available through the `keen-api` function.
 - Authentication with API keys (`X-Api-Key` header).
-- Channel access rules (your company must be a creator, partner, referring, or receiving company on the channel).
+- Channel access rules (your company must be a creator, partner, referring, or receiving company on the channel, or have been added to it).
 - Lead lifecycle: creating leads, updating statuses, recording purchases.
 - Custom properties: how `property_definitions` and `property_values` work.
 - The `lead_external` action and how public/no-auth API access works per channel.

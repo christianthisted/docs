@@ -3,7 +3,7 @@ title: "Update status by ID"
 description: "Update a lead's status using the status ID instead of the name."
 ---
 
-import ApiAuth from "/_snippets/api-auth.mdx";
+import ApiAuth from "/snippets/api-auth.mdx";
 
 ## Authentication
 
@@ -23,19 +23,15 @@ import ApiAuth from "/_snippets/api-auth.mdx";
   The target lead status ID. Use `get_channels` to retrieve status IDs for a channel.
 </ParamField>
 
-<ParamField body="old_status_id" type="uuid">
-  The lead's current status ID. Optional. Passed through to workflow triggers for conditional automation.
-</ParamField>
-
 This action is functionally identical to [`update_status`](/api-reference/update-status), but accepts a status UUID instead of a name string. Use this when you have stored status IDs from a previous `get_channels` call and want to avoid string matching.
 
 ## Response
 
-Returns the updated lead object.
+Returns the updated lead object. The response includes the new `lead_status_id` but not the status name. Archived statuses are rejected.
 
 ## Side effects
 
-Same as [`update_status`](/api-reference/update-status): status event logging, reward trigger processing, webhook delivery, and owner notification.
+Same as [`update_status`](/api-reference/update-status): status event logging, reward trigger processing, webhook delivery, workflows, and in-app notifications.
 
 ## Example
 
@@ -62,9 +58,22 @@ curl -X POST https://data.keenpartner.com/functions/v1/keen-api \
     "email": "jane@example.com",
     "first_name": "Jane",
     "last_name": "Smith",
-    "status": "New lead",
+    "phone": "+1-555-0199",
+    "company_name": "Smith Consulting",
+    "source": "Website",
+    "referring_employee": null,
+    "receiving_employee": null,
+    "notes": null,
+    "business_id": null,
+    "expected_close_date": null,
+    "channels_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
     "lead_status_id": "bbbbbbbb-cccc-dddd-eeee-ffffffffffff",
-    "channels_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+    "legacy_id": null,
+    "created_via": "api",
+    "partner_id": null,
+    "created_by_users_id": null,
+    "created_via_workflows_id": null,
+    "deleted_at": null
   }
 }
 ```
@@ -76,4 +85,5 @@ curl -X POST https://data.keenpartner.com/functions/v1/keen-api \
 | `400` | `"lead_id and status_id required"` | One or both required fields are missing. |
 | `401` | `"Invalid API key"` | Missing or invalid `X-Api-Key` header. |
 | `403` | `"Lead not accessible"` | Your company does not have access to this lead's channel. |
-| `404` | `"Status ID not found"` | No lead status exists with this ID. |
+| `404` | `"Status ID not found for this channel"` | No active lead status with this ID exists on the lead's channel. |
+| `409` | `"Deleted leads cannot be modified"` | The lead has been deleted. |

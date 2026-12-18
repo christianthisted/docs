@@ -68,8 +68,10 @@ The Keen API is a single HTTP endpoint that accepts JSON POST requests. Every re
 | Action | Purpose |
 |--------|---------|
 | `get_leads` | List leads for a channel |
+| `get_lead_by_id` | Retrieve a single lead by its UUID |
 | `get_lead_by_legacy_id` | Look up a single lead by its legacy integer ID |
 | `create_lead` | Create a new lead in a channel |
+| `update_lead` | Update standard fields and custom property values on a lead |
 | `update_status` | Update a lead's status by name |
 | `update_status_id` | Update a lead's status by ID |
 | `get_channels` | List channels accessible to your company |
@@ -120,11 +122,11 @@ Bad:
 
 - All actions available through the `keen-api` function.
 - Authentication with API keys (`X-Api-Key` header).
-- Channel access rules (your company must be a creator, partner, referring, or receiving company on the channel).
+- Channel access rules (your company must be a creator, partner, referring, or receiving company on the channel, or have been added to it).
 - Lead lifecycle: creating leads, updating statuses, recording purchases.
 - Custom properties: how `property_definitions` and `property_values` work.
 - The `lead_external` action and how public/no-auth API access works per channel.
-- Error responses and status codes (400, 401, 403, 404, 500).
+- Error responses and status codes (400, 401, 403, 404, 409, 500).
 - Reward trigger behavior as a side effect of lead creation, status changes, and purchases (explain that rewards fire automatically — do not document reward configuration).
 - Webhook side effects: mention that channel webhooks may fire on lead creation and status updates.
 - The HubSpot workflow integration, under the `Integrations` section: connecting HubSpot, the available HubSpot triggers and actions, field mapping in workflows, and connection troubleshooting (describe behavior from the user's perspective — do not document internal implementation).
@@ -176,7 +178,7 @@ curl ...
 
 - Use kebab-case for file names: `create-lead.mdx`, `get-channels.mdx`.
 - Group API action pages under an `api-reference/` directory.
-- Use `_snippets/` for reusable content blocks (auth header, base URL, error format).
+- Use `snippets/` for reusable content blocks (auth header, base URL, error format).
 - Keep the `docs.json` navigation structure flat within the API reference group.
 
 ## Mintlify Components

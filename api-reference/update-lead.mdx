@@ -3,7 +3,7 @@ title: "Update a lead"
 description: "Update standard fields and custom property values on an existing lead."
 ---
 
-import ApiAuth from "/_snippets/api-auth.mdx";
+import ApiAuth from "/snippets/api-auth.mdx";
 
 Use this action to update standard fields and/or custom property values on a lead in a channel your API key can access.
 
@@ -11,7 +11,7 @@ Use this action to update standard fields and/or custom property values on a lea
 
 <ApiAuth />
 
-The API key's company must have access to the lead's channel. Access is granted when your company is part of the channel as creator, partner, referring company, or receiving company.
+The API key's company must have access to the lead's channel. Access is granted when your company is part of the channel as creator, partner, referring company, or receiving company, or when your company has been added to the channel.
 
 ## Request
 
@@ -255,4 +255,5 @@ curl -X POST https://data.keenpartner.com/functions/v1/keen-api \
 | `401`  | `"Invalid API key"`                                                     | Missing or invalid `X-Api-Key` header.                                                                                                                                                                                                                                                        |
 | `403`  | `"Lead not accessible"`                                                 | The lead exists but is not in a channel your API key's company can access.                                                                                                                                                                                                                    |
 | `404`  | `"Lead not found"`                                                      | The lead could not be found after the access check.                                                                                                                                                                                                                                           |
+| `409`  | `"Deleted leads cannot be modified"`                                    | The lead has been deleted. |
 | `500`  | `"..."`                                                                 | Unexpected server error.                                                                                                                                                                                                                                                                      |

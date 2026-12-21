@@ -15,7 +15,7 @@ import ApiAuth from "/snippets/api-auth.mdx";
   Must be `"get_channels"`.
 </ParamField>
 
-No other fields are required. The API uses your API key to determine your company and returns all channels where your company is the creator, partner, referring company, or receiving company, or has been added to the channel. These are the same channels every other action accepts. Archived lead statuses and property definitions are left out. Each channel also includes other channel settings not listed below.
+No other fields are required. The API uses your API key to determine your company and returns all channels where your company is the creator, partner, referring company, or receiving company, or has been added to the channel. These are the same channels every other action accepts. Archived lead statuses and property definitions are left out. Each channel contains exactly the fields listed below.
 
 ## Response
 
@@ -32,6 +32,12 @@ Returns a `channels` array. Each channel includes its metadata, property definit
     <ResponseField name="partner_companies_id" type="uuid">Company ID of the partner.</ResponseField>
     <ResponseField name="currency" type="string">Currency code for the channel (e.g. `"USD"`, `"EUR"`).</ResponseField>
     <ResponseField name="no_auth_api" type="boolean">Whether the public `lead_external` action is enabled.</ResponseField>
+    <ResponseField name="channel_type" type="string">`"one_to_one"` for a channel between two companies, or `"many_to_one"` for a channel with many referring partners.</ResponseField>
+    <ResponseField name="hide_purchase" type="boolean">Whether purchase amounts are hidden from the referring side.</ResponseField>
+    <ResponseField name="form_page" type="boolean">Whether the channel's public lead form is enabled.</ResponseField>
+    <ResponseField name="record_label" type="string">What the channel calls its leads in the Keen dashboard: `"lead"`, `"deal"`, `"opportunity"`, `"contact"`, `"company"`, or `"custom"`. The API always uses lead field names.</ResponseField>
+    <ResponseField name="record_label_singular" type="string | null">Custom singular label when `record_label` is `"custom"`.</ResponseField>
+    <ResponseField name="record_label_plural" type="string | null">Custom plural label when `record_label` is `"custom"`.</ResponseField>
     <ResponseField name="property_definitions" type="array">
       Custom field schemas defined on this channel.
       <Expandable title="Property definition object">
@@ -80,6 +86,12 @@ curl -X POST https://data.keenpartner.com/functions/v1/keen-api \
       "creator": "d4c3b2a1-6f5e-0987-dcba-0987654321fe",
       "currency": "USD",
       "no_auth_api": false,
+      "channel_type": "one_to_one",
+      "hide_purchase": false,
+      "form_page": false,
+      "record_label": "lead",
+      "record_label_singular": null,
+      "record_label_plural": null,
       "property_definitions": [
         {
           "id": "11111111-2222-3333-4444-555555555555",
